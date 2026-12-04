@@ -10,16 +10,18 @@ permissions:
 jobs:
   test-in-devcontainer:
     runs-on: ubuntu-latest
+    env:
+      BUILDX_NO_DEFAULT_ATTESTATIONS: 1
     steps:
       - uses: actions/checkout@v7
       - uses: docker/login-action@v3
-        with: 
+        with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Build the dev container, run the tests inside it, publish the image
         uses: devcontainers/ci@v0.3
         with: 
-          imageName: ghcr.io/scraping83-lab/beacon-api-dev
+          imageName: ghcr.io/scraping83-lab/beacon-api-ci-image
           push: filter
           runCmd: npm test
