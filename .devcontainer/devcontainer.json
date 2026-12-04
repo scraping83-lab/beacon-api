@@ -1,7 +1,7 @@
 {
   "name": "beacon-api",
   "build": {"dockerfile" :"Dockerfile"},
-  "remoteUser": "npm install",
+  "remoteUser": "node",
   "postCreateCommand": "npm install",
   "customizations": { "vscode": {"extensions": ["dbaeumer.vscode-eslint"] }
 }
